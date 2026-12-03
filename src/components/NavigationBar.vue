@@ -124,6 +124,60 @@
           <v-list-item-subtitle>Pin a table or view to query it here.</v-list-item-subtitle>
         </v-list-item>
       </NavFlyout>
+      <NavFlyout
+        title="LakeBI"
+        icon="mdi-chart-box-multiple-outline"
+        :icon-size="iconSize"
+        to="/reports">
+        <template #append>
+          <v-chip v-show="visual.navBarShow" size="x-small" color="info" variant="tonal">
+            Beta
+          </v-chip>
+        </template>
+        <v-list-item
+          title="Overview"
+          prepend-icon="mdi-view-grid-outline"
+          to="/reports"
+          exact
+          rounded="lg"></v-list-item>
+        <v-list-item
+          title="Reports"
+          prepend-icon="mdi-chart-box-outline"
+          to="/reports?type=report"
+          exact
+          rounded="lg"></v-list-item>
+        <v-list-item
+          title="Semantic models (Ossie)"
+          prepend-icon="mdi-graph-outline"
+          to="/reports?type=model"
+          exact
+          rounded="lg"></v-list-item>
+        <v-list-item
+          title="SQL views"
+          prepend-icon="mdi-database-search-outline"
+          to="/reports?type=view"
+          exact
+          rounded="lg"></v-list-item>
+        <v-divider class="my-1"></v-divider>
+        <v-list-item
+          title="New report"
+          prepend-icon="mdi-chart-box-plus-outline"
+          to="/reports?new=report"
+          exact
+          rounded="lg"></v-list-item>
+        <v-list-item
+          title="New semantic model (Ossie)"
+          prepend-icon="mdi-plus"
+          to="/reports?new=model"
+          exact
+          rounded="lg"></v-list-item>
+        <v-list-item
+          title="New SQL view"
+          prepend-icon="mdi-plus"
+          to="/reports?new=view"
+          exact
+          rounded="lg"></v-list-item>
+      </NavFlyout>
 
       <v-divider class="my-2"></v-divider>
 

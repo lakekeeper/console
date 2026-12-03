@@ -14,6 +14,8 @@ declare module 'vue' {
     BuiltByVakamo: typeof import('./components/BuiltByVakamo.vue')['default']
     EULA: typeof import('./components/EULA.vue')['default']
     Home: typeof import('./components/Home.vue')['default']
+    LakeBINewTarget: typeof import('./components/LakeBINewTarget.vue')['default']
+    LakeBIReport: typeof import('./components/LakeBIReport.vue')['default']
     NavFlyout: typeof import('./components/NavFlyout.vue')['default']
     NavigationBar: typeof import('./components/NavigationBar.vue')['default']
     PlusTeaser: typeof import('./components/PlusTeaser.vue')['default']

@@ -143,6 +143,41 @@ declare module 'vue-router/auto-routes' {
       { id: ParamValue<false> },
       | never
     >,
+    '/reports/': RouteRecordInfo<
+      '/reports/',
+      '/reports',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/reports/[wid]/[nsid]/[name]': RouteRecordInfo<
+      '/reports/[wid]/[nsid]/[name]',
+      '/reports/:wid/:nsid/:name',
+      { name: ParamValue<true>, nsid: ParamValue<true>, wid: ParamValue<true> },
+      { name: ParamValue<false>, nsid: ParamValue<false>, wid: ParamValue<false> },
+      | never
+    >,
+    '/reports/[wid]/model': RouteRecordInfo<
+      '/reports/[wid]/model',
+      '/reports/:wid/model',
+      { wid: ParamValue<true> },
+      { wid: ParamValue<false> },
+      | never
+    >,
+    '/reports/[wid]/report': RouteRecordInfo<
+      '/reports/[wid]/report',
+      '/reports/:wid/report',
+      { wid: ParamValue<true> },
+      { wid: ParamValue<false> },
+      | never
+    >,
+    '/reports/[wid]/sql': RouteRecordInfo<
+      '/reports/[wid]/sql',
+      '/reports/:wid/sql',
+      { wid: ParamValue<true> },
+      { wid: ParamValue<false> },
+      | never
+    >,
     '/roles/': RouteRecordInfo<
       '/roles/',
       '/roles',
@@ -367,6 +402,46 @@ declare module 'vue-router/auto-routes' {
         | never
       pathParamNames:
         | 'id'
+    }
+    'src/pages/reports/index.vue': {
+      routes:
+        | '/reports/'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/reports/[wid]/[nsid]/[name].vue': {
+      routes:
+        | '/reports/[wid]/[nsid]/[name]'
+      views:
+        | never
+      pathParamNames:
+        | 'name'
+    }
+    'src/pages/reports/[wid]/model.vue': {
+      routes:
+        | '/reports/[wid]/model'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/reports/[wid]/report.vue': {
+      routes:
+        | '/reports/[wid]/report'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/reports/[wid]/sql.vue': {
+      routes:
+        | '/reports/[wid]/sql'
+      views:
+        | never
+      pathParamNames:
+        | never
     }
     'src/pages/roles/index.vue': {
       routes:

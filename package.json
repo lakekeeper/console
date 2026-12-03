@@ -17,8 +17,8 @@
     "test:codegen": "playwright codegen http://localhost:5001",
     "test:manual": "SKIP_WEBSERVER=true playwright test",
     "update-deps-page": "node scripts/update-dependencies-page.js",
-    "link": "npm link ../console-components && touch tsconfig.json",
-    "unlink": "npm unlink --no-save @lakekeeper/console-components 2>/dev/null; rm -rf node_modules package-lock.json && npm install && npm run update-deps-page"
+    "link": "npm link ../console-components ../lakeBI/packages/core ../lakeBI/packages/ui && touch tsconfig.json",
+    "unlink": "npm unlink --no-save @lakekeeper/console-components @lakebi/core @lakebi/ui 2>/dev/null; rm -rf node_modules package-lock.json && npm install && npm run update-deps-page"
   },
   "engines": {
     "node": ">=24"

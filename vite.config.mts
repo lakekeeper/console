@@ -185,11 +185,28 @@ export default defineConfig(({ mode, command }) => {
         'pinia',
         'vue-router',
         'vuetify',
+        '@lakebi/core',
+        '@lakebi/ui',
+        // One CodeMirror for console-components' SqlEditor and @lakebi/ui's editors:
+        // two EditorState copies make editors render blank.
+        '@codemirror/autocomplete',
+        '@codemirror/commands',
+        '@codemirror/language',
+        '@codemirror/lint',
+        '@codemirror/search',
+        '@codemirror/state',
+        '@codemirror/view',
+        '@lezer/highlight',
+        'codemirror',
       ],
       extensions: ['.js', '.json', '.jsx', '.mjs', '.ts', '.tsx', '.vue'],
     },
     server: {
       port: 3001,
+      watch: {
+        // Rebuilds of linked libraries (npm run link) reload without a restart.
+        ignored: ['**/.git/**', '**/node_modules/**', '!**/node_modules/@lakebi/*/dist/**'],
+      },
       fs: {
         allow: [
           // Allow serving files from workspace root
@@ -198,6 +215,34 @@ export default defineConfig(({ mode, command }) => {
           resolve(__dirname, '../console-components/public'),
         ],
       },
+    },
+    optimizeDeps: {
+      // LakeBI (linked in development): @lakebi/core's wasm-bindgen glue finds its
+      // .wasm via import.meta.url, so both stay unbundled; their own deps are
+      // pre-bundled explicitly because Vite does not follow excluded packages.
+      exclude: ['@lakebi/core', '@lakebi/ui'],
+      include: [
+        '@lakebi/ui > echarts/core',
+        '@lakebi/ui > echarts/charts',
+        '@lakebi/ui > echarts/components',
+        '@lakebi/ui > echarts/renderers',
+        '@lakebi/ui > vue-echarts',
+        '@lakebi/ui > marked',
+        '@lakebi/ui > dompurify',
+        '@lakebi/ui > yaml',
+        '@lakebi/ui > @xyflow/vue',
+        '@lakebi/ui > codemirror',
+        '@lakebi/ui > @codemirror/state',
+        '@lakebi/ui > @codemirror/view',
+        '@lakebi/ui > @codemirror/commands',
+        '@lakebi/ui > @codemirror/language',
+        '@lakebi/ui > @codemirror/autocomplete',
+        '@lakebi/ui > @codemirror/lint',
+        '@lakebi/ui > @codemirror/search',
+        '@lakebi/ui > @codemirror/lang-sql',
+        '@lakebi/ui > @codemirror/lang-yaml',
+        '@lakebi/ui > @lezer/highlight',
+      ],
     },
     // Copy DuckDB files from console-components to serve them
     publicDir: 'public',

@@ -78,6 +78,8 @@
           </v-alert>
 
           <v-tabs v-if="!loading && !pageError" v-model="tab">
+            <v-tab v-if="lakebiFormat" value="content">{{ lakebiLabel(lakebiFormat) }}</v-tab>
+            <v-tab v-if="lakebiFormat === 'lakebi-report'" value="source">source</v-tab>
             <v-tab value="files">files</v-tab>
             <v-tab value="details">details</v-tab>
             <v-tab v-if="showPermissionsTab" value="permissions">Permissions</v-tab>
@@ -96,6 +98,38 @@
                   :generic-table-id="genericTableId"
                   :can-manage-tags="canManageTags"
                   :entity-label="tableFormat === 'dataset' ? 'dataset' : undefined" />
+              </v-tabs-window-item>
+
+              <v-tabs-window-item v-if="lakebiFormat" value="content" style="height: 100%">
+                <!-- A report shows as the report; its JSON is under "source". -->
+                <LakeBIReport
+                  v-if="tab === 'content' && lakebiFormat === 'lakebi-report'"
+                  :warehouse-id="params.id"
+                  :namespace-id="params.nsid"
+                  :name="params.tid" />
+                <LakeBIObjectPane
+                  v-else-if="tab === 'content'"
+                  :warehouse-id="params.id"
+                  :namespace-id="params.nsid"
+                  :table-name="params.tid"
+                  :format="lakebiFormat"
+                  :open-url="
+                    lakebiFormat === 'ossie'
+                      ? `/reports/${params.id}/model?ns=${encodeURIComponent(params.nsid)}&name=${encodeURIComponent(params.tid)}`
+                      : undefined
+                  " />
+              </v-tabs-window-item>
+
+              <v-tabs-window-item
+                v-if="lakebiFormat === 'lakebi-report'"
+                value="source"
+                style="height: 100%">
+                <LakeBIObjectPane
+                  v-if="tab === 'source'"
+                  :warehouse-id="params.id"
+                  :namespace-id="params.nsid"
+                  :table-name="params.tid"
+                  :format="lakebiFormat" />
               </v-tabs-window-item>
 
               <v-tabs-window-item value="files">
@@ -157,6 +191,7 @@
 import { onMounted, ref, computed, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useTabDeepLink } from '@/composables/useTabDeepLink';
+import LakeBIReport from '@/components/LakeBIReport.vue';
 import {
   useFunctions,
   RelationType,
@@ -167,6 +202,9 @@ import {
   isNotFoundError,
   EntityGrantsTab,
   useGrantsSupported,
+  LakeBIObjectPane,
+  isLakeBIFormat,
+  lakebiLabel,
 } from '@lakekeeper/console-components';
 
 const functions = useFunctions();
@@ -176,6 +214,10 @@ const visual = useVisualStore();
 const tab = ref('files');
 const genericTableId = ref('');
 const tableFormat = ref<string | null>(null);
+/** LakeBI objects (models, reports, geo layers) open on their content tab. */
+const lakebiFormat = computed(() =>
+  isLakeBIFormat(tableFormat.value) ? tableFormat.value!.toLowerCase() : null,
+);
 const lastRequest = ref(0);
 const pageError = ref<'forbidden' | 'not-found' | null>(null);
 const loading = ref(true);
@@ -291,6 +333,7 @@ async function loadGenericTableMetadata() {
     // the id via listGenericTables so PermissionManager/TaskManager get a UUID.
     const gtResponse = await functions.loadGenericTable(id, nsid, tid, false);
     tableFormat.value = gtResponse?.table?.format ?? null;
+    if (isLakeBIFormat(tableFormat.value) && !route.query.tab) tab.value = 'content';
     if (requestToken !== lastRequest.value) return;
     const data = await functions.listGenericTables(id, nsid, undefined, false);
     if (requestToken !== lastRequest.value) return;
@@ -350,8 +393,10 @@ watch(
 // until then rather than lost to Vuetify's revert.
 useTabDeepLink({
   tab,
-  tabs: ['files', 'details', 'permissions', 'tasks', 'grants'],
+  tabs: ['content', 'source', 'files', 'details', 'permissions', 'tasks', 'grants'],
   gates: {
+    content: () => !!lakebiFormat.value,
+    source: () => lakebiFormat.value === 'lakebi-report',
     permissions: () => showPermissionsTab.value,
     tasks: () => showTasksTab.value,
     grants: () => showGrantsTab.value,
