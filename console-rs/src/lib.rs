@@ -56,10 +56,6 @@ pub struct LakekeeperConsoleConfig {
     pub idp_token_type: IdpTokenType,
     pub enable_authentication: bool,
     pub enable_permissions: bool,
-    /// No effect: the console no longer shows in-app surveys. Kept so callers
-    /// that still set it compile; remove together with Lakekeeper's
-    /// `LAKEKEEPER__UI__ENABLE_SURVEYS`.
-    pub enable_user_surveys: bool,
     /// URL of the Lakekeeper catalog the console calls. `None`: the origin and
     /// path prefix the browser loaded the console from.
     pub app_lakekeeper_url: Option<String>,
@@ -79,7 +75,6 @@ impl Default for LakekeeperConsoleConfig {
             idp_token_type: IdpTokenType::AccessToken,
             enable_authentication: false,
             enable_permissions: false,
-            enable_user_surveys: true,
             app_lakekeeper_url: None,
         }
     }
@@ -306,7 +301,6 @@ mod tests {
             idp_token_type: IdpTokenType::IdToken,
             enable_authentication: true,
             enable_permissions: false,
-            enable_user_surveys: false,
             app_lakekeeper_url: Some("https://catalog.example.com".to_string()),
         };
         let console = Console::new(&config);
