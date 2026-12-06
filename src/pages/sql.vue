@@ -6,7 +6,7 @@
       padding: 0;
       overflow: hidden;
     ">
-    <LoQEExplorer :base-url-prefix="baseUrlPrefix" :auto-init="true" />
+    <SqlExplorer :base-url-prefix="baseUrlPrefix" :auto-init="true" />
   </v-container>
 </template>
 

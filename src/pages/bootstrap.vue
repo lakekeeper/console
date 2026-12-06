@@ -63,7 +63,7 @@
 import { onBeforeMount, onUnmounted, onMounted, ref, computed, watch, nextTick } from 'vue';
 import '@lakekeeper/console-components/style.css';
 import EULA from '@/components/EULA.vue';
-import { useUserStore, useVisualStore, LoQEEngine } from '@lakekeeper/console-components';
+import { useUserStore, useVisualStore, SqlEngine } from '@lakekeeper/console-components';
 import router from '../router';
 import { useFunctions } from '@lakekeeper/console-components';
 
@@ -155,7 +155,7 @@ async function bootstrap() {
       const key = localStorage.key(i);
       if (key && key !== 'user') localStorage.removeItem(key);
     }
-    LoQEEngine.forceDestroy();
+    SqlEngine.forceDestroy();
     // Hard reload so Pinia rehydrates from the now-empty storage and
     // every store starts from defaults. The bootstrap page's
     // getServerInfo() will then route to '/'.

@@ -81,32 +81,45 @@
         Tools
       </v-list-subheader>
       <NavFlyout
-        title="LoQE"
+        title="SQL"
         icon="mdi-console"
         :icon-size="iconSize"
-        to="/loqe"
+        to="/sql"
         @open="loadWarehouseNames">
-        <template #append>
-          <v-chip v-show="visual.navBarShow" size="x-small" color="info" variant="tonal">
-            Beta
-          </v-chip>
-        </template>
         <v-list-item
           title="Run SQL"
           prepend-icon="mdi-play-circle-outline"
-          to="/loqe"
+          to="/sql"
           rounded="lg"
-          :active="onLoqe && loqeStore.view === 'editor'"
-          @click="loqeStore.view = 'editor'"></v-list-item>
+          :active="onSql && sqlStore.view === 'editor'"
+          @click="sqlStore.view = 'editor'"></v-list-item>
         <v-list-item
           title="Query history"
           prepend-icon="mdi-history"
-          to="/loqe"
+          to="/sql"
           rounded="lg"
-          :active="onLoqe && loqeStore.view === 'history'"
-          @click="loqeStore.view = 'history'"></v-list-item>
+          :active="onSql && sqlStore.view === 'history'"
+          @click="sqlStore.view = 'history'"></v-list-item>
+        <template v-if="pinnedQueries.length">
+          <v-divider class="my-1"></v-divider>
+          <v-list-subheader class="text-uppercase font-weight-bold">
+            Pinned queries
+          </v-list-subheader>
+          <div class="nav-object-list">
+            <v-list-item
+              v-for="t in pinnedQueries"
+              :key="t.id"
+              :title="t.name"
+              prepend-icon="mdi-pin-outline"
+              rounded="lg"
+              @click="
+                sqlStore.view = 'editor';
+                openSqlTab(t.id);
+              "></v-list-item>
+          </div>
+        </template>
         <v-divider class="my-1"></v-divider>
-        <v-list-subheader class="text-uppercase font-weight-bold">Query pinned</v-list-subheader>
+        <v-list-subheader class="text-uppercase font-weight-bold">Pinned tables</v-list-subheader>
         <template v-if="queryablePins.length">
           <div class="nav-object-list">
             <v-list-item
@@ -117,11 +130,13 @@
               :prepend-icon="NAV_ICONS[o.type]"
               :disabled="isGone(o)"
               rounded="lg"
-              @click="queryInLoqe(o)"></v-list-item>
+              @click="queryInSql(o)"></v-list-item>
           </div>
         </template>
         <v-list-item v-else disabled>
-          <v-list-item-subtitle>Pin a table or view to query it here.</v-list-item-subtitle>
+          <v-list-item-subtitle>
+            Pin a table or view in the tree to query it here.
+          </v-list-item-subtitle>
         </v-list-item>
       </NavFlyout>
 
@@ -228,7 +243,7 @@ import {
   useGrantsSupported,
   useServerPermissions,
   useVisualStore,
-  useLoQEStore,
+  useSqlStore,
   PERMISSIONS_UI_ENABLED,
 } from '@lakekeeper/console-components';
 import NavFlyout from '@/components/NavFlyout.vue';
@@ -240,11 +255,11 @@ const functions = useFunctions();
 type Project = (typeof visual.projectList)[number];
 const router = useRouter();
 const route = useRoute();
-// LoQE's view (editor or history) lives in its store, not the URL: a menu item
-// sets it, then goes to /loqe, which also works when /loqe is already open.
-const loqeStore = useLoQEStore();
-// Both items link to /loqe, so the router would light up both; the view decides.
-const onLoqe = computed(() => route.path.startsWith('/loqe'));
+// SQL's view (editor or history) lives in its store, not the URL: a menu item
+// sets it, then goes to /sql, which also works when /sql is already open.
+const sqlStore = useSqlStore();
+// Both items link to /sql, so the router would light up both; the view decides.
+const onSql = computed(() => route.path.startsWith('/sql'));
 // Collapsed to the rail, the icon is the only thing left to aim at, so it steps
 // up one Vuetify size rather than carrying a hand-tuned pixel override.
 const iconSize = computed(() => (visual.navBarShow ? 'x-small' : 'small'));
@@ -292,7 +307,7 @@ const serverSettingsTabs = computed(
     ].filter(Boolean) as FlyoutTab[],
 );
 
-// Pins are per browser, shared with the warehouse and LoQE trees.
+// Pins are per browser, shared with the warehouse and SQL trees.
 const RECENT_SHOWN = 5;
 const {
   currentObject,
@@ -307,7 +322,9 @@ const {
   subtitleOf,
   loadWarehouseNames,
   queryablePins,
-  queryInLoqe,
+  queryInSql,
+  pinnedQueries,
+  openSqlTab,
 } = useNavObjects();
 
 // Projects are read when the menu opens, not on mount: the drawer also renders

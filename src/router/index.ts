@@ -21,6 +21,8 @@ const router = createRouter({
       component: DefaultLayout,
       children: [
         ...routes,
+        // The SQL page's old address (LoQE), kept for bookmarks and saved locations.
+        { path: '/loqe', redirect: '/sql' },
         {
           path: '/:catchAll(.*)*',
           component: NotFound,
