@@ -39,8 +39,8 @@ export function navRoute(o: NavObject): string {
 
 const RECENT_KEEP = 10;
 const NAMES_TTL_MS = 60_000;
-// LoQEExplorer's key for its own SQL tabs in the visual store.
-const LOQE_TAB_KEY = '__loqe__';
+// SqlExplorer's key for its own SQL tabs in the visual store.
+const SQL_TAB_KEY = '__sql__';
 
 /**
  * Pins, recently opened objects and live warehouse names for the nav menus.
@@ -205,19 +205,28 @@ export function useNavObjects() {
     });
   });
 
-  // ── LoQE ─────────────────────────────────────────────────────────────
-  // LoQE has no generic tables.
+  // ── SQL ─────────────────────────────────────────────────────────────
+  // SQL has no generic tables.
   const queryablePins = computed(() =>
     pins.value.filter((p) => p.type === 'table' || p.type === 'view'),
   );
 
-  /** Open LoQE on a new tab holding a SELECT over the object. Not run: the user does that. */
-  function queryInLoqe(o: NavObject) {
+  /** The SQL page's pinned tabs, in their tab order. */
+  const pinnedQueries = computed(() => visual.getSqlTabs(SQL_TAB_KEY).filter((t) => t.pinned));
+
+  /** Open the SQL page on one of its tabs. */
+  function openSqlTab(tabId: string) {
+    visual.setActiveSqlTab(SQL_TAB_KEY, tabId);
+    router.push('/sql');
+  }
+
+  /** Open SQL on a new tab holding a SELECT over the object. Not run: the user does that. */
+  function queryInSql(o: NavObject) {
     const ident = (s: string) => `"${s.replace(/"/g, '""')}"`;
     const sql = `SELECT * FROM ${ident(warehouseName(o))}.${ident(o.namespaceId)}.${ident(o.name)} LIMIT 100;`;
-    const tab = visual.addSqlTab(LOQE_TAB_KEY);
-    visual.updateSqlTabContent(LOQE_TAB_KEY, tab.id, sql);
-    router.push('/loqe');
+    const tab = visual.addSqlTab(SQL_TAB_KEY);
+    visual.updateSqlTabContent(SQL_TAB_KEY, tab.id, sql);
+    router.push('/sql');
   }
 
   watch(projectId, () => {
@@ -238,6 +247,8 @@ export function useNavObjects() {
     subtitleOf,
     loadWarehouseNames,
     queryablePins,
-    queryInLoqe,
+    queryInSql,
+    pinnedQueries,
+    openSqlTab,
   };
 }

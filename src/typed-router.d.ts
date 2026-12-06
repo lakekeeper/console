@@ -101,13 +101,6 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/loqe': RouteRecordInfo<
-      '/loqe',
-      '/loqe',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
     '/maintenance': RouteRecordInfo<
       '/maintenance',
       '/maintenance',
@@ -167,6 +160,13 @@ declare module 'vue-router/auto-routes' {
     '/server-settings': RouteRecordInfo<
       '/server-settings',
       '/server-settings',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/sql': RouteRecordInfo<
+      '/sql',
+      '/sql',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -320,14 +320,6 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
-    'src/pages/loqe.vue': {
-      routes:
-        | '/loqe'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
     'src/pages/maintenance.vue': {
       routes:
         | '/maintenance'
@@ -395,6 +387,14 @@ declare module 'vue-router/auto-routes' {
     'src/pages/server-settings.vue': {
       routes:
         | '/server-settings'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/sql.vue': {
+      routes:
+        | '/sql'
       views:
         | never
       pathParamNames:

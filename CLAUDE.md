@@ -43,7 +43,7 @@ src/
       [id].namespace.[nsid].vue     # Namespace detail
       [id].namespace.[nsid].table.[tid].vue   # Table detail
       [id].namespace.[nsid].view.[vid].vue    # View detail
-    loqe.vue                        # Local Query Engine (DuckDB WASM)
+    sql.vue                              # SQL page (DuckDB WASM in the browser)
     dependencies.vue                # Dependencies page
     license.vue                     # License info
     volumes.vue                     # Volumes management
@@ -125,7 +125,7 @@ Use **conventional commits** with a `(ui)` scope:
 ```text
 BEGIN_COMMIT_OVERRIDE
 fix(ui): bump console-components to 0.4.0
-feat(ui): add kebab actions menu to LoQE tree
+feat(ui): add kebab actions menu to SQL tree
 fix(ui): reduce tree page size and add load-more pagination
 END_COMMIT_OVERRIDE
 ```

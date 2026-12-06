@@ -1,6 +1,6 @@
 <template>
   <!-- Gutters cancel out (row -12px, col +12px), so the tree sits flush against
-       the rail as in LoQE; the breadcrumbs keep their indent. -->
+       the rail as in SQL; the breadcrumbs keep their indent. -->
   <v-row>
     <v-col>
       <BreadcrumbsFromUrl class="ml-4" />

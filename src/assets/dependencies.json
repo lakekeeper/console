@@ -12,7 +12,7 @@
       },
       {
         "name": "@lakekeeper/console-components",
-        "version": "github:lakekeeper/console-components#v0.36.0"
+        "version": "github:lakekeeper/console-components#v0.37.0"
       },
       {
         "name": "@mdi/font",
@@ -53,8 +53,8 @@
         "version": "^1.56.0"
       },
       {
-        "name": "@tsconfig/node24",
-        "version": "^24.0.4"
+        "name": "@tsconfig/node26",
+        "version": "^26.0.0"
       },
       {
         "name": "@types/node",
@@ -147,7 +147,7 @@
     ]
   },
   "components": {
-    "version": "0.36.0",
+    "version": "0.37.0",
     "dependencies": [
       {
         "name": "@codemirror/commands",
@@ -624,6 +624,11 @@
         "features": ""
       },
       {
+        "name": "kube",
+        "version": "5.2",
+        "features": "client"
+      },
+      {
         "name": "lazy-regex",
         "version": "3.2.0",
         "features": "lite"
@@ -635,7 +640,7 @@
       },
       {
         "name": "limes",
-        "version": "git",
+        "version": "0.8",
         "features": ""
       },
       {
