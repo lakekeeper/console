@@ -25,7 +25,6 @@
   },
   "dependencies": {
     "@fontsource/roboto": "^5.2.10",
-    "@formbricks/js": "^4.4.0",
     "@lakekeeper/console-components": "github:lakekeeper/console-components#v0.37.0",
     "@mdi/font": "7.4.47",
     "json-bigint": "^1.0.0",
@@ -42,8 +41,8 @@
     "@types/node": "^24.12.0",
     "@vitejs/plugin-vue": "^6.0.4",
     "@vue/eslint-config-typescript": "^14.1.3",
-    "@vue/tsconfig": "^0.9.0",
-    "dotenv": "^17.2.3",
+    "@vue/tsconfig": "^0.9.1",
+    "dotenv": "^18.0.10",
     "eslint": "^9.39.1",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.4",

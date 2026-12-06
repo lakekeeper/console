@@ -56,8 +56,9 @@ pub struct LakekeeperConsoleConfig {
     pub idp_token_type: IdpTokenType,
     pub enable_authentication: bool,
     pub enable_permissions: bool,
-    /// When `true`, the console loads the Formbricks SDK and may show optional
-    /// in-app surveys. Disable to opt out entirely (no third-party requests).
+    /// No effect: the console no longer shows in-app surveys. Kept so callers
+    /// that still set it compile; remove together with Lakekeeper's
+    /// `LAKEKEEPER__UI__ENABLE_SURVEYS`.
     pub enable_user_surveys: bool,
     /// URL of the Lakekeeper catalog the console calls. `None`: the origin and
     /// path prefix the browser loaded the console from.
@@ -223,7 +224,6 @@ fn config_json(config: &LakekeeperConsoleConfig) -> String {
         },
         "enableAuthentication": config.enable_authentication,
         "enablePermissions": config.enable_permissions,
-        "enableUserSurveys": config.enable_user_surveys,
         "lakekeeperUrl": config.app_lakekeeper_url,
     })
     .to_string();
@@ -333,7 +333,6 @@ mod tests {
                 "idpTokenType": "id_token",
                 "enableAuthentication": true,
                 "enablePermissions": false,
-                "enableUserSurveys": false,
                 "lakekeeperUrl": "https://catalog.example.com",
             })
         );
