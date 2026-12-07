@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.34.0](https://github.com/lakekeeper/console/compare/v0.33.1...v0.34.0) (2026-12-07)
+
+
+### ⚠ BREAKING CHANGES
+
+* **console-rs:** remove enable_user_surveys from LakekeeperConsoleConfig
+* **ui:** remove in-app Formbricks surveys
+* **ui:** rename LoQE to SQL; /loqe redirects to /sql
+
+### Features
+
+* **console-rs:** remove enable_user_surveys from LakekeeperConsoleConfig ([3d28575](https://github.com/lakekeeper/console/commit/3d28575acfce46d0b5219f908def14542ea0a112))
+* **ui:** pinned queries in the navigation; Beta chip removed ([a7affcb](https://github.com/lakekeeper/console/commit/a7affcbe657698b1bf110c9ec9a6368c5c30e53b))
+* **ui:** remove in-app Formbricks surveys ([3d28575](https://github.com/lakekeeper/console/commit/3d28575acfce46d0b5219f908def14542ea0a112))
+* **ui:** rename LoQE to SQL; /loqe redirects to /sql ([a7affcb](https://github.com/lakekeeper/console/commit/a7affcbe657698b1bf110c9ec9a6368c5c30e53b))
+
 ## [0.33.1](https://github.com/lakekeeper/console/compare/v0.33.0...v0.33.1) (2026-11-27)
 
 
