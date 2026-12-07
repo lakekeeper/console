@@ -16,7 +16,6 @@ interface RuntimeConfig {
   idpTokenType: TokenType;
   enableAuthentication: boolean;
   enablePermissions: boolean;
-  enableUserSurveys: boolean;
   /** Catalog URL configured by the operator; `null` = same origin and path prefix as this page. */
   lakekeeperUrl: string | null;
 }
@@ -36,7 +35,6 @@ function configFromEnv(): RuntimeConfig {
     idpTokenType: (env.VITE_IDP_TOKEN_TYPE as TokenType) || TokenType.ACCESS_TOKEN,
     enableAuthentication: (env.VITE_ENABLE_AUTHENTICATION || '').toLowerCase() === 'true',
     enablePermissions: (env.VITE_ENABLE_PERMISSIONS || '').toLowerCase() === 'true',
-    enableUserSurveys: (env.VITE_ENABLE_USER_SURVEYS ?? 'true').toLowerCase() === 'true',
     lakekeeperUrl: env.VITE_APP_ICEBERG_CATALOG_URL || null,
   };
 }
@@ -82,7 +80,6 @@ const idpDisablePostLogoutRedirect = config.idpDisablePostLogoutRedirect;
 const idpTokenType = config.idpTokenType;
 const enabledAuthentication = config.enableAuthentication;
 const enabledPermissions = config.enablePermissions;
-const enabledUserSurveys = config.enableUserSurveys;
 
 export {
   icebergCatalogUrl,
@@ -97,6 +94,5 @@ export {
   idpDisablePostLogoutRedirect,
   enabledAuthentication,
   enabledPermissions,
-  enabledUserSurveys,
   baseUrlPrefix,
 };

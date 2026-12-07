@@ -167,7 +167,7 @@ const jsonDir = path.dirname(dependenciesJsonPath);
 if (!fs.existsSync(jsonDir)) {
   fs.mkdirSync(jsonDir, { recursive: true });
 }
-fs.writeFileSync(dependenciesJsonPath, JSON.stringify(dependenciesData, null, 2), 'utf8');
+fs.writeFileSync(dependenciesJsonPath, JSON.stringify(dependenciesData, null, 2) + '\n', 'utf8');
 
 console.log(`\n✅ Updated ${dependenciesJsonPath}`);
 console.log('\n📊 Summary:');
