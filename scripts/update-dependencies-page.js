@@ -83,7 +83,12 @@ function parseCargoToml(cargoContent) {
 
   const depsSection = cargoContent.match(/\[workspace\.dependencies\]([\s\S]*?)(?=\n\[|$)/);
   if (depsSection) {
-    const lines = depsSection[1].split('\n');
+    // Drop comments and put each multi-line array on one line, so that every
+    // dependency is on a single line.
+    const section = depsSection[1]
+      .replace(/#.*$/gm, '')
+      .replace(/\[[^\]]*\]/g, (array) => array.replace(/\s*\n\s*/g, ' '));
+    const lines = section.split('\n');
     for (const line of lines) {
       const match = line.match(/^(\w[\w-]*)\s*=\s*(.+)/);
       if (match) {
@@ -96,7 +101,11 @@ function parseCargoToml(cargoContent) {
           const featuresMatch = rest.match(/features\s*=\s*\[([^\]]+)\]/);
           version = versionMatch ? versionMatch[1] : 'git';
           if (featuresMatch) {
-            features = featuresMatch[1].replace(/["']/g, '').replace(/,\s*/g, ', ');
+            features = featuresMatch[1]
+              .split(',')
+              .map((feature) => feature.replace(/["']/g, '').trim())
+              .filter(Boolean)
+              .join(', ');
           }
         } else {
           version = rest.replace(/["']/g, '').trim();
