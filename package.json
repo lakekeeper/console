@@ -25,7 +25,7 @@
   },
   "dependencies": {
     "@fontsource/roboto": "^5.2.10",
-    "@lakekeeper/console-components": "github:lakekeeper/console-components#v0.37.0",
+    "@lakekeeper/console-components": "github:lakekeeper/console-components#v0.38.0",
     "@mdi/font": "7.4.47",
     "json-bigint": "^1.0.0",
     "oidc-client-ts": "^3.3.0",
