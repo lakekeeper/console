@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.35.1](https://github.com/lakekeeper/console/compare/v0.35.0...v0.35.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* show multi-line Cargo feature lists on the dependencies page ([#435](https://github.com/lakekeeper/console/issues/435)) ([32f194e](https://github.com/lakekeeper/console/commit/32f194ea269c2206019a3fa9ba2eb3bb5013486d))
+
 ## [0.35.0](https://github.com/lakekeeper/console/compare/v0.34.0...v0.35.0) (2026-12-11)
 
 
