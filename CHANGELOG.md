@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.35.0](https://github.com/lakekeeper/console/compare/v0.34.0...v0.35.0) (2026-12-11)
+
+
+### Features
+
+* **ui:** console-components 0.38.0 ([#433](https://github.com/lakekeeper/console/issues/433)) ([b129e32](https://github.com/lakekeeper/console/commit/b129e3267ffb36baa253deba66950a9920b5b843))
+
 ## [0.34.0](https://github.com/lakekeeper/console/compare/v0.33.1...v0.34.0) (2026-12-07)
 
 
