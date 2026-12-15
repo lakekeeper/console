@@ -31,19 +31,12 @@
       <v-tabs-window-item value="policies">
         <PlusTeaser
           v-if="tab === 'policies'"
-          compact
           title="Permissions as code"
-          :description="[
-            'Define access with Cedar policies.',
-            'Version them, review them, ship them like code.',
-          ]"
-          :features="policyFeatures"
+          :features="policyBenefits"
           source="governance-policies"
           subject="Lakekeeper+ — Permissions as code">
-          <template #oss-note>
-            Open source gives you
-            <strong>Grants</strong>
-            — one assignment at a time. Lakekeeper+ adds Cedar policies that decide them by rule.
+          <template #showcase>
+            <GovScaleFlow />
           </template>
         </PlusTeaser>
       </v-tabs-window-item>
@@ -60,6 +53,7 @@ import {
   PERMISSIONS_UI_ENABLED,
 } from '@lakekeeper/console-components';
 import PlusTeaser from '@/components/PlusTeaser.vue';
+import GovScaleFlow from '@/components/GovScaleFlow.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -85,39 +79,37 @@ const showPermissionsTab = computed(
 // servers predating the grants API both resolve to false. Null while unanswered.
 const showGrantsTab = useGrantsSupported();
 
+// What policies are worth, per reader. Copy reused from vakamo.com (homepage
+// "Your policy" / "Your evidence", /for-executives "Stay agent-agile") so the
+// console makes no claim the website does not. Never a check mark against a
+// regulation name: that reads as a certification claim.
+const policyBenefits = [
+  {
+    icon: 'mdi-code-braces',
+    eyebrow: 'Engineers',
+    title: 'Policy you can review',
+    text: 'Rules as code, versioned like any other code. People, engines and AI agents are checked by the same policy.',
+  },
+  {
+    icon: 'mdi-rocket-launch-outline',
+    eyebrow: 'Business',
+    title: 'No ticket queue',
+    text: 'Teams and AI agents get self-service access at the catalog. Governance stops being the bottleneck.',
+  },
+  {
+    icon: 'mdi-shield-check-outline',
+    eyebrow: 'CISO',
+    title: 'Evidence on record',
+    text: 'Who got access to what, when, and under which rule. Evidence for your obligations under EU AI Act, GDPR and DORA.',
+  },
+];
+
 // Policies always render — the teaser is the point, so it needs no check.
 const tabAvailable = (t: string) => {
   if (t === 'permissions') return showPermissionsTab.value;
   if (t === 'grants') return showGrantsTab.value === true;
   return true;
 };
-
-const policyFeatures = [
-  {
-    icon: 'mdi-file-document-outline',
-    title: 'Permission as Code',
-    text: 'Access rules live in Git. Reviewed like any other change.',
-  },
-  {
-    icon: 'mdi-robot-outline',
-    title: 'Automate governance',
-    text: 'Ship access changes through your pipeline, not by hand.',
-  },
-  {
-    icon: 'mdi-target',
-    // Grants themselves ship here, so the pitch is what a policy adds over one:
-    // a rule that covers what has not been granted one by one.
-    title: 'Rules, not row-by-row',
-    text: 'One policy covers every table that matches it, today and tomorrow.',
-  },
-  {
-    icon: 'mdi-flask-outline',
-    // Named for the PolicyBuilder's "Evaluate" action, so the pitch matches what
-    // a prospect finds in the product.
-    title: 'Evaluate before you ship',
-    text: 'See exactly what a policy allows before it goes live.',
-  },
-];
 
 // nextTick() is essential: setting tab during setup races the child v-tab
 // registration and Vuetify reverts it.

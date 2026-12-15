@@ -195,7 +195,23 @@
           </v-chip>
         </template>
       </v-list-item>
+      <!-- A single-project server has one project and nothing to switch to:
+           the entry opens its settings (permissions, grants) directly. -->
+      <v-list-item
+        v-if="visual.isSingleProject"
+        link
+        title="Project"
+        :to="`/projects/${visual.getServerInfo()['default-project-id']}`"
+        rounded="lg">
+        <template #prepend>
+          <v-tooltip activator="parent" location="end" :disabled="visual.navBarShow">
+            Project
+          </v-tooltip>
+          <v-icon :size="iconSize" icon="mdi-home-silo"></v-icon>
+        </template>
+      </v-list-item>
       <NavFlyout
+        v-else
         title="Projects"
         icon="mdi-home-silo"
         :icon-size="iconSize"
