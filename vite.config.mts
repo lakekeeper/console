@@ -52,14 +52,7 @@ function serveDuckDBExtensionsDev() {
 }
 
 // Plugin to copy DuckDB files from console-components.
-// COI (cross-origin isolated) bundle is intentionally omitted — LoQEEngine
-// only registers mvp + eh, so the coi WASM (~32 MB) is dead weight.
-const duckdbFiles = [
-  'duckdb-browser-eh.worker.js',
-  'duckdb-browser-mvp.worker.js',
-  'duckdb-eh.wasm',
-  'duckdb-mvp.wasm',
-];
+const duckdbFiles = ['duckdb-browser-base.worker.js', 'duckdb-base.wasm'];
 
 function copyDuckDBFiles() {
   return {
